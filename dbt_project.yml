@@ -1,0 +1,25 @@
+name: 'music_dbt'
+version: '1.0.0'
+profile: 'music_dbt'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  music_dbt:
+    star_schema:
+      +materialized: table
+      +tags:
+        - star_schema
+    queries:
+      +materialized: view
+      +tags:
+        - queries

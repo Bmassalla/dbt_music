@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: music
+    description: 'Base musicale existante dans Snowflake (LIORA_DB.PUBLIC)'
+    database: LIORA_DB
+    schema: PUBLIC
+    tables:
+      - name: artist
+      - name: album
+      - name: genre
+      - name: mediatype
+      - name: track
+      - name: playlist
+      - name: playlisttrack
