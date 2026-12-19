@@ -1,15 +1,23 @@
-Welcome to your new dbt project!
+# Examen dbt : migration de l'examen Snowflake
 
-### Using the starter project
+## Source
+LIORA_DB.PUBLIC (ARTIST, ALBUM, GENRE, MEDIATYPE, TRACK, PLAYLIST, PLAYLISTTRACK),
+declarees dans models/schema.yml.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Schema en etoile (tag star_schema)
+Dimensions : dim_artist, dim_album, dim_genre, dim_playlist.
+Faits : fact_track, fact_playlist_track.
 
+## Requetes (tag queries)
+11 vues q3_01 a q3_11 dans models/queries.
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Commandes
+    dbt run --select tag:star_schema     # une seule fois (cree les tables)
+    dbt run --select tag:queries         # cree les vues
+    dbt run --exclude tag:star_schema    # executions suivantes
+    dbt test
+
+## Hypotheses
+- 3.2 : l'annee d'un morceau est l'annee de production de son album.
+- 3.7 : pas de donnees d'ecoute, "le plus ecoute" = genre avec le plus de morceaux (albums 2000-2009).
+- 3.3 et 3.9 : genre exact 'Rock' (sans 'Rock And Roll').
