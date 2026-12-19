@@ -1,0 +1,23 @@
+========================================================
+=======  EXAMEN DBT - Data Warehousing with DBT ========
+=========================================================
+Depot GitHub : https://github.com/Bmassalla/dbt_music
+
+Source : LIORA_DB.PUBLIC (declaree dans models/schema.yml)
+Sorties dbt : MUSIC_DB.DEV (6 tables du schema en etoile + 11 vues)
+
+Tags :
+- star_schema : 6 tables (dim_artist, dim_album, dim_genre, dim_playlist, fact_track, fact_playlist_track)
+- queries : 11 vues q3_01 a q3_11
+
+Commandes :
+  dbt run --select tag:star_schema     (une seule fois)
+  dbt run --select tag:queries
+  dbt run --exclude tag:star_schema    (executions suivantes)
+  dbt test
+
+Hypotheses :
+- 3.2 : l'annee d'un morceau est l'annee de production de son album (PRODUCTIONYEAR).
+- 3.7 : aucune donnee d'ecoute dans les tables, "le plus ecoute" = genre ayant le plus
+  de morceaux dans les albums produits entre 2000 et 2009.
+- 3.3 et 3.9 : genre exact 'Rock' (le genre 'Rock And Roll' est distinct et exclu).
